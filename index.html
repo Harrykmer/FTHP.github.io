@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Générateur de facture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Générateur de facture</h1>
+  </header>
+
+  <main class="layout">
+    <section class="form-col">
+      <form id="invoice-form">
+        <fieldset>
+          <legend>Entreprise</legend>
+          <input id="company-name" placeholder="Nom de l'entreprise" value="Ma Société SA">
+          <input id="company-address" placeholder="Adresse">
+          <input id="company-phone" placeholder="Téléphone">
+        </fieldset>
+
+        <fieldset>
+          <legend>Client</legend>
+          <input id="client-name" placeholder="Nom du client">
+          <input id="client-address" placeholder="Adresse du client">
+        </fieldset>
+
+        <fieldset>
+          <legend>Articles</legend>
+          <table id="items-table">
+            <thead>
+              <tr><th>Description</th><th>Quantité</th><th>Prix unité</th><th>Total</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <button type="button" id="add-item">+ Ajouter un article</button>
+        </fieldset>
+
+        <fieldset>
+          <label>TVA (%) <input id="tax-rate" type="number" value="20" min="0"></label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" id="update">Mettre à jour</button>
+          <button type="button" id="print">Imprimer / Enregistrer en PDF</button>
+          <button type="button" id="reset">Réinitialiser</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="preview-col">
+      <div class="invoice-preview" id="invoice-preview">
+        <!-- aperçu généré par JS -->
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> FTHP - Générateur de facture
+  </footer>
+
+  <script src="js.js"></script>
+</body>
+</html>
